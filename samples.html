@@ -37,6 +37,14 @@
   footer { margin-top:40px; color:var(--muted); font-size:14px; text-align:center; }
   footer a { color:var(--accent2); text-decoration:none; font-weight:600; }
 </style>
+<script type="module">
+  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+  analytics.init({
+    projectKey: 'hck_pk_lALEuR28j1R8krW9SUjsPgxyKr0jg54M',
+    requestBatching: false,
+    install: { framework: 'web', agent: 'other' },
+  });
+</script>
 </head>
 <body>
 <main class="wrap">

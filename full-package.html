@@ -70,6 +70,14 @@
   footer a { color:var(--accent2); text-decoration:none; font-weight:600; }
   @media(max-width:640px){ article { padding:30px 22px; } h1 { font-size:33px; } .bundle, .pricing { grid-template-columns:1fr; } .offer { padding:26px 20px; } }
 </style>
+<script type="module">
+  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+  analytics.init({
+    projectKey: 'hck_pk_lALEuR28j1R8krW9SUjsPgxyKr0jg54M',
+    requestBatching: false,
+    install: { framework: 'web', agent: 'other' },
+  });
+</script>
 </head>
 <body>
 <main class="article-wrap">

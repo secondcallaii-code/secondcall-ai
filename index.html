@@ -172,6 +172,66 @@
   @media(max-width:760px){ #sca-launcher { bottom:84px; right:14px; } #sca-panel { right:12px; left:12px; width:auto; bottom:78px; height:min(600px, calc(100vh - 170px)); } }
   @media(max-width:760px){ .hero h1{font-size:36px;} .stats,.cards,.steps,.pricing,.contact-grid,.gallery,.proof,.fornot{grid-template-columns:1fr;} .band h2{font-size:28px;} }
 </style>
+<script type="module">
+  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+  analytics.init({
+    projectKey: 'hck_pk_lALEuR28j1R8krW9SUjsPgxyKr0jg54M',
+    requestBatching: false,
+    install: { framework: 'web', agent: 'other' },
+  });
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "SecondCall AI",
+      "url": "https://secondcallaii.com/",
+      "logo": "https://secondcallaii.com/logo.png",
+      "description": "AI front-desk systems for local businesses that catch every missed call, follow up every estimate, and book jobs while you work.",
+      "telephone": "+1-718-400-7035"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will this replace my office staff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It handles what falls through the cracks \u2014 missed calls, after-hours, follow-ups nobody has time for. Your team keeps doing what they do; this catches the rest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do my customers know it's automated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The texts read like a real coordinator: fast, polite, helpful. Most customers never think twice \u2014 they just get booked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if it doesn't work for us?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That's what the 60-day pilot is for. If it isn't booking jobs, cancel \u2014 no hard feelings, no annual contract."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does setup take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under a week. We need your services list, hours, service area, and calendar link. We handle the rest."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header>
@@ -329,7 +389,7 @@
   <div class="contact" id="contact">
     <h2>Don't take our word for it — let Debbie call you</h2>
     <p class="intro">Enter your number and Debbie, our AI receptionist, calls you back within a few minutes (8am–9pm ET) for a live demo — she answers, qualifies, and books, exactly like she would for your customers. Then decide. That's the whole pitch.</p>
-<p class="intro">Throw your toughest objections at her — Debbie answers live, 24/7.</p>p>
+<p class="intro">Throw your toughest objections at her — Debbie answers live, 24/7.</p>
     <div class="contact-grid">
       <div class="debbie-photo">
         <img src="debbie.jpg" alt="Debbie, the SecondCall AI receptionist">
