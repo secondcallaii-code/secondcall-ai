@@ -607,10 +607,10 @@
   function reflectAndOffer(){
     $('sca-f-issue').value = (state.happens === 'No answer after hours') ? 'After-hours calls going unanswered' : 'Missed calls going to voicemail';
     var cost;
-    if(state.missed === '1-5') cost = "At 1–5 missed calls a week, that's roughly $1,200–$6,000 a week in work that may go to whoever answers first — the average missed call to a local business is worth about $1,200.";
-    else if(state.missed === '6-10') cost = "At 6–10 missed calls a week, that's roughly $7,200–$12,000 a week in work on the line — the average missed call to a local business is worth about $1,200.";
-    else if(state.missed === '10+') cost = "At 10+ missed calls a week, that's $12,000+ a week in work on the line — the average missed call to a local business is worth about $1,200.";
-    else cost = "You're not alone in that: 62% of calls to local businesses go unanswered, and the average missed call is worth about $1,200 in work.";
+    if(state.missed === '1-5') cost = "At 1–5 missed calls a week, that's work that may go to whoever answers first — missed calls add up, and every one can be a lost job.";
+    else if(state.missed === '6-10') cost = "At 6–10 missed calls a week, that's work on the line — missed calls add up, and every one can be a lost job.";
+    else if(state.missed === '10+') cost = "At 10+ missed calls a week, that's a lot of work on the line — missed calls add up, and every one can be a lost job.";
+    else cost = "You're not alone in that — missed calls add up, and every one can be a lost job.";
     bot(cost);
     setTimeout(function(){
       addMsg("Debbie fixes exactly that: she answers every call in seconds, 24/7, books the job into your calendar, and sends you proof after every call. Want to hear her handle a call?", 'bot');
