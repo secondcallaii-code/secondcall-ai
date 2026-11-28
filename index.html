@@ -58,6 +58,11 @@
   .gimg .glabel { position:absolute; left:0; right:0; bottom:0; padding:26px 16px 12px; font-weight:700; font-size:16px; background:linear-gradient(transparent, rgba(5,8,12,.88)); }
   .gimg .glabel small { display:block; font-weight:400; color:#c3cedb; font-size:13.5px; }
   .guarantee { max-width:820px; margin:0 auto; text-align:center; border:2px solid var(--accent); border-radius:16px; padding:38px 34px; background:linear-gradient(180deg, rgba(245,166,35,.10), rgba(245,166,35,.03)); box-shadow:0 20px 50px rgba(245,166,35,.12); }
+  .founder { display:flex; gap:28px; align-items:center; max-width:820px; margin:0 auto; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px; text-align:left; }
+  .founder img { width:150px; height:150px; object-fit:cover; border-radius:12px; flex:none; }
+  .founder h3 { font-size:22px; margin-bottom:8px; color:var(--accent2); }
+  .founder p { color:var(--muted); font-size:16px; }
+  .founder p a { color:var(--accent2); font-weight:700; }
   .guarantee h2 { margin-bottom:10px; }
   .guarantee p { color:#d5dee8; font-size:18px; max-width:640px; margin:0 auto; }
   .proof { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
@@ -170,7 +175,7 @@
   .sca-foot { padding:11px 16px; border-top:1px solid var(--line); font-size:13.5px; color:var(--muted); text-align:center; }
   .sca-foot a { color:var(--accent2); font-weight:800; text-decoration:none; white-space:nowrap; }
   @media(max-width:760px){ #sca-launcher { bottom:84px; right:14px; } #sca-panel { right:12px; left:12px; width:auto; bottom:78px; height:min(600px, calc(100vh - 170px)); } }
-  @media(max-width:760px){ .hero h1{font-size:36px;} .stats,.cards,.steps,.pricing,.contact-grid,.gallery,.proof,.fornot{grid-template-columns:1fr;} .band h2{font-size:28px;} }
+  @media(max-width:760px){ .hero h1{font-size:36px;} .stats,.cards,.steps,.pricing,.contact-grid,.gallery,.proof,.fornot{grid-template-columns:1fr;} .band h2{font-size:28px;} .founder{flex-direction:column;text-align:center;} }
 </style>
 <script type="module">
   import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
@@ -190,7 +195,8 @@
       "url": "https://secondcallaii.com/",
       "logo": "https://secondcallaii.com/logo.png",
       "description": "AI front-desk systems for local businesses that catch every missed call, follow up every estimate, and book jobs while you work.",
-      "telephone": "+1-718-400-7035"
+      "telephone": "+1-718-400-7035",
+      "founder": {"@type": "Person", "name": "Jason Akinleye"}
     },
     {
       "@type": "FAQPage",
@@ -320,6 +326,20 @@
   </div>
 </section>
 
+<section class="block alt" id="founder">
+  <div class="wrap">
+    <span class="kick2">Who's behind it</span>
+    <h2>Built by someone who answers the phone</h2>
+    <div class="founder rv">
+      <img src="owner.jpg" alt="Jason Akinleye, founder of SecondCall AI">
+      <div>
+        <h3>Jason Akinleye</h3>
+        <p>Jason Akinleye, founder of SecondCall AI. Building the front desk for local business since 2020. One system, installed for you and run for you — so every call gets answered, booked, and proven. <a href="about.html">More about SecondCall AI →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="band">
   <div class="wrap">
     <h2>When the rush hits, the phones explode.</h2>
@@ -399,7 +419,7 @@
       </div>
       <div>
     <p id="sc-thanks" style="display:none;font-weight:600;color:#7ee2a8;max-width:440px;margin:18px auto 0;">Request received — Debbie will call you within a few minutes (8am–9pm ET). Keep your phone nearby.</p>
-    <form action="https://formsubmit.co/secondcallaii@gmail.com" method="POST" style="max-width:440px;margin:0 auto;text-align:left;">
+    <form action="https://formsubmit.co/second@secondcallaii.com" method="POST" style="max-width:440px;margin:0 auto;text-align:left;">
       <input type="hidden" name="_subject" value="Demo callback request — secondcallaii.com">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -438,7 +458,7 @@
   </div>
 </div>
 
-<footer>SecondCall AI · AI front-desk systems for local businesses · Jobs booked while you work. Proof in your pocket. · © 2026 · <a href="privacy.html" style="color:#9aa7b5;">Privacy Policy</a> · <a href="terms.html" style="color:#9aa7b5;">SMS Terms &amp; Conditions</a><br>
+<footer>SecondCall AI · AI front-desk systems for local businesses · Jobs booked while you work. Proof in your pocket. · © 2026 · <a href="about.html" style="color:#9aa7b5;">About</a> · <a href="privacy.html" style="color:#9aa7b5;">Privacy Policy</a> · <a href="terms.html" style="color:#9aa7b5;">SMS Terms &amp; Conditions</a><br>
 <a href="https://launchfree.io/listings/secondcall-ai.html" target="_blank" rel="noopener">
   <img src="https://launchfree.io/badge-dark.svg" alt="Listed on The Runway - LaunchFree.io" width="250" height="56" />
 </a></footer>
@@ -455,7 +475,7 @@
   <div id="sca-msgs" aria-live="polite"></div>
   <div id="sca-chips"></div>
   <div id="sca-formwrap">
-    <form id="sca-form" action="https://formsubmit.co/secondcallaii@gmail.com" method="POST">
+    <form id="sca-form" action="https://formsubmit.co/second@secondcallaii.com" method="POST">
       <input type="hidden" name="_subject" value="Demo callback request — secondcallaii.com">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
