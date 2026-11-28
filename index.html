@@ -486,6 +486,7 @@
       <input type="hidden" name="Source" value="Website assistant popup">
       <input type="hidden" name="Industry" id="sca-f-industry" value="">
       <input type="hidden" name="Missed calls per week" id="sca-f-missed" value="">
+      <input type="hidden" name="Average job value" id="sca-f-jobvalue" value="">
       <input type="hidden" name="When a call is missed" id="sca-f-happens" value="">
       <input type="hidden" name="Biggest issue" id="sca-f-issue" value="">
       <input type="hidden" name="Request type" id="sca-f-reqtype" value="General inquiry — details only">
@@ -535,7 +536,7 @@
       textIn=$('sca-text'), consent=$('sca-call-consent'), submitBtn=$('sca-submit'),
       modeLink=$('sca-modelink'), intro=$('sca-form-intro'), bestWrap=$('sca-besttime-wrap'),
       reqType=$('sca-f-reqtype');
-  var state={ step:'start', industry:'', missed:'', happens:'', mode:'test', started:false };
+  var state={ step:'start', industry:'', missed:'', happens:'', jobvalue:null, mode:'test', started:false };
 
   function scrollMsgs(){ msgs.scrollTop = msgs.scrollHeight; }
   function addMsg(txt, who){
@@ -585,7 +586,33 @@
     state.step='missed';
   }
 
+  function fmtMoney(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  /* Visitor's own average job value: take the first number they type.
+     Handles "$450", "1,500", "around 500", "$1,500–$2,000" (first number),
+     "10k" / "2.5k". Returns null when no usable number is given — never invents one. */
+  function parseJobValue(v){
+    var m = String(v).replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*([km])?/i);
+    if(!m) return null;
+    var n = parseFloat(m[1]);
+    if(!isFinite(n) || n <= 0) return null;
+    var suf = (m[2] || '').toLowerCase();
+    if(suf === 'k') n *= 1000;
+    else if(suf === 'm') n *= 1000000;
+    return Math.round(n);
+  }
+
+  function askJobValue(){
+    textIn.placeholder='e.g. 450';
+    bot("Roughly what is one job worth to you? Just type a number — for example, 450.");
+    setChips([
+      {label:'Skip', v:'__skip'}
+    ]);
+    state.step='jobvalue';
+  }
+
   function askHappens(){
+    textIn.placeholder='Type a reply…';
     bot("And when a call does get missed, what usually happens?");
     setChips([
       {label:'Goes to voicemail', v:'Goes to voicemail'},
@@ -606,8 +633,13 @@
 
   function reflectAndOffer(){
     $('sca-f-issue').value = (state.happens === 'No answer after hours') ? 'After-hours calls going unanswered' : 'Missed calls going to voicemail';
-    var cost;
-    if(state.missed === '1-5') cost = "At 1–5 missed calls a week, that's work that may go to whoever answers first — missed calls add up, and every one can be a lost job.";
+    var v = state.jobvalue, cost;
+    /* Every dollar figure here comes from the visitor's own job value —
+       bracket × their number. No value, or no bracket, means words only. */
+    if(v && state.missed === '1-5') cost = "At 1–5 missed calls a week, that's roughly " + fmtMoney(v) + "–" + fmtMoney(v*5) + " of work on the line each week — missed calls add up, and every one can be a lost job.";
+    else if(v && state.missed === '6-10') cost = "At 6–10 missed calls a week, that's roughly " + fmtMoney(v*6) + "–" + fmtMoney(v*10) + " of work on the line each week — missed calls add up, and every one can be a lost job.";
+    else if(v && state.missed === '10+') cost = "At 10+ missed calls a week, that's more than " + fmtMoney(v*10) + " of work on the line each week — missed calls add up, and every one can be a lost job.";
+    else if(state.missed === '1-5') cost = "At 1–5 missed calls a week, that's work that may go to whoever answers first — missed calls add up, and every one can be a lost job.";
     else if(state.missed === '6-10') cost = "At 6–10 missed calls a week, that's work on the line — missed calls add up, and every one can be a lost job.";
     else if(state.missed === '10+') cost = "At 10+ missed calls a week, that's a lot of work on the line — missed calls add up, and every one can be a lost job.";
     else cost = "You're not alone in that — missed calls add up, and every one can be a lost job.";
@@ -669,7 +701,8 @@
     addMsg(c.label, 'user');
     clearChips();
     if(state.step === 'industry'){ state.industry = c.v; $('sca-f-industry').value = c.v; askMissed(); }
-    else if(state.step === 'missed'){ state.missed = c.v; $('sca-f-missed').value = c.label; askHappens(); }
+    else if(state.step === 'missed'){ state.missed = c.v; $('sca-f-missed').value = c.label; askJobValue(); }
+    else if(state.step === 'jobvalue'){ state.jobvalue = null; $('sca-f-jobvalue').value = ''; clearChips(); askHappens(); }
     else if(state.step === 'happens'){ state.happens = c.v; $('sca-f-happens').value = c.v; reflectAndOffer(); }
     else if(state.step === 'offer'){
       if(c.v === 'test') showForm('test');
@@ -694,6 +727,12 @@
       } else {
         state.missed = 'Not sure'; $('sca-f-missed').value = 'Not sure';
       }
+      askJobValue();
+    } else if(state.step === 'jobvalue'){
+      var jv = parseJobValue(v);
+      state.jobvalue = jv;
+      $('sca-f-jobvalue').value = jv ? ('$' + jv.toLocaleString('en-US')) : '';
+      clearChips();
       askHappens();
     } else if(state.step === 'happens'){
       state.happens = v; $('sca-f-happens').value = v; clearChips(); reflectAndOffer();
